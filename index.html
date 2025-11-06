@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weekend Pisa • Volterra • Chianti — 29–30 novembre 2025</title>
+  <style>
+    :root{
+      --bg:#ffffff;           /* sfondo bianco */
+      --card:#ffffff;         /* card bianca */
+      --muted:#6b7280;        /* grigio testo secondario */
+      --text:#111111;         /* testo nero */
+      --accent:#e11d48;       /* rosso (prima ocra) */
+      --ok:#16a34a;           /* verde */
+      --link:#1d4ed8;         /* blu link */
+      --chip:#f3f4f6;         /* grigio molto chiaro */
+      --border:#e5e7eb;       /* grigio bordo chiaro */
+    }
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial; color:var(--text); background:var(--bg);
+    }
+    .wrap{max-width: 980px; margin: 40px auto; padding: 0 20px 80px; position: relative;}
+    header{
+      background: var(--card);
+      border:1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+    h1{font-size: clamp(28px, 4vw, 40px); margin: 0 0 6px; letter-spacing: .5px}
+    .subtitle{color:var(--muted); margin-bottom: 14px}
+    .chips{display:flex; gap:8px; flex-wrap:wrap; margin: 16px 0}
+    .chip{background:var(--chip); color:var(--text); border:1px solid var(--border); padding:6px 10px; border-radius:999px; font-size:13px}
+    .btns{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{appearance:none; border:1px solid var(--border); background:#ffffff; color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer}
+    .btn:hover{background:#f8fafc}
+
+    section{margin-top:28px}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,.05); position:relative}
+    /* Cuori sui box */
+    .card::after{content:"❤"; position:absolute; top:10px; right:12px; font-size:18px; color:var(--accent); opacity:.8}
+    .card::before{content:"❤"; position:absolute; bottom:8px; left:12px; font-size:16px; color:var(--accent); opacity:.5}
+    h2{font-size:22px; margin:0 0 12px}
+    h3{font-size:18px; margin:18px 0 8px}
+    p{margin:6px 0}
+    a{color:var(--link); text-decoration: none}
+    a:hover{text-decoration: underline}
+
+    .grid{display:grid; gap:16px}
+    @media(min-width: 860px){ .grid{grid-template-columns: 1.2fr .8fr} }
+
+    .timeline{display:grid; gap:12px; margin-top:6px}
+    .slot{display:grid; grid-template-columns: 96px 1fr; gap:14px; align-items:start}
+    .time{color:var(--accent); font-weight:700}
+
+    .tips-list{list-style:none; padding-left:0; margin:0}
+    .tips-list li{background:var(--chip); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin:8px 0}
+    .tips-list strong{color:#000}
+
+    .kpis{display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-top:10px}
+    .kpi{background:var(--chip); border:1px solid var(--border); border-radius:14px; padding:12px}
+    .kpi .label{color:var(--muted); font-size:12px}
+    .kpi .val{font-weight:700}
+
+    .table{width:100%; border-collapse: collapse; margin-top:8px; border:1px solid var(--border)}
+    .table th,.table td{border-bottom:1px solid var(--border); padding:10px 12px; text-align:left}
+    .table th{color:var(--muted); font-weight:600; font-size: 14px}
+
+    /* Cuori rossi "qua e là" */
+    .hearts span{position:fixed; z-index:0; font-size:18px; color:var(--accent); opacity:.7; filter: drop-shadow(0 1px 0 rgba(0,0,0,.08));}
+    .heart1{top:18px; left:18px}
+    .heart2{top:80px; right:26px}
+    .heart3{bottom:120px; left:32px}
+    .heart4{bottom:60px; right:40px}
+    .heart5{top:50%; left:8px}
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true">
+    <span class="heart1">❤</span>
+    <span class="heart2">❤</span>
+    <span class="heart3">❤</span>
+    <span class="heart4">❤</span>
+    <span class="heart5">❤</span>
+  </div>
+  <div class="wrap">
+    <header class="card">
+      <h1>Weekend Pisa • Volterra • Chianti</h1>
+      <div class="subtitle">Sab 29 → Dom 30 novembre 2025 · partenza da Genova (consigliata h 07:00) · coppia · senza spa e senza tartufo</div>
+      <div class="chips">
+        <span class="chip">City & borghi</span>
+        <span class="chip">Arte & panorami</span>
+        <span class="chip">Auto 1–2 h tra tappe</span>
+        <span class="chip">ZTL-safe (parcheggi esterni)</span>
+      </div>
+      <div class="btns">
+        <button class="btn" onclick="window.print()">🖨️ Stampa</button>
+        <a class="btn" href="#sabato">Vai a Sabato</a>
+        <a class="btn" href="#domenica">Vai a Domenica</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="label">Genova → Pisa (A12)</div><div class="val">~1 h 50 min</div></div>
+        <div class="kpi"><div class="label">Pisa → Volterra</div><div class="val">~1 h · ~65 km</div></div>
+        <div class="kpi"><div class="label">Volterra → Castellina (Chianti)</div><div class="val">~50 min</div></div>
+      </div>
+    </header>
+
+    <section id="sabato" class="grid">
+      <div class="card">
+        <h2>Sabato — Genova → Pisa → Volterra → Chianti</h2>
+        <div class="timeline">
+          <div class="slot">
+            <div class="time">07:00</div>
+            <div>
+              <b>Partenza da Genova</b><br/>
+              A12 verso Pisa. Soste caffè consigliate: aree di servizio lungo la A12.
+            </div>
+          </div>
+          <div class="slot">
+            <div class="time">09:00</div>
+            <div>
+              <b>Arrivo a Pisa • Piazza dei Miracoli</b><br/>
+              Parcheggia al <a href="https://maps.google.com/?q=Parcheggio+Via+Pietrasantina+Pisa" target="_blank" rel="noopener">Park&Ride Via Pietrasantina</a> (navetta o 15–20 min a piedi). Visita <b>Duomo</b>, <b>Battistero</b> e — se vi va — <b>salita alla Torre</b> (slot orari: prenota in anticipo). Tempo stimato visita: ~2–2h30.
+            </div>
+          </div>
+          <div class="slot">
+            <div class="time">11:45</div>
+            <div>
+              <b>Pranzo leggero a Pisa</b><br/>
+              Restate in zona per ottimizzare i tempi.
+            </div>
+          </div>
+          <div class="slot">
+            <div class="time">12:45</div>
+            <div>
+              <b>Trasferimento a Volterra</b> — Pisa → Volterra (~1 h).
+            </div>
+          </div>
+          <div class="slot">
+            <div class="time">13:45</div>
+            <div>
+              <b>Volterra</b><br/>
+              Parcheggi comodi: <a href="https://maps.google.com/?q=Parcheggio+Viale+dei+Filosofi+Volterra" target="_blank" rel="noopener">Viale dei Filosofi</a>, <a href="https://maps.google.com/?q=Parcheggio+Stazione+Volterra" target="_blank" rel="noopener">Stazione</a> o <a href="https://maps.google.com/?q=Parcheggio+Docciola+Volterra" target="_blank" rel="noopener">Docciola</a>.
+              <ul>
+                <li><b>Teatro Romano</b> (sab–dom 10:00–16:00): arrivate entro ~15:15.</li>
+                <li>Passeggiata a <b>Piazza dei Priori</b> e <b>Porta all’Arco</b>.</li>
+                <li>Se resta tempo (1 h): <b>Museo Etrusco Guarnacci</b> (sab–dom 10:00–18:30).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slot">
+            <div class="time">16:45</div>
+            <div>
+              <b>Tramonto alle Balze</b><br/>
+              Breve spostamento alle <a href="https://maps.google.com/?q=Le+Balze+di+Volterra" target="_blank" rel="noopener">Balze di Volterra</a> per il panorama.
+            </div>
+          </div>
+          <div class="slot">
+            <div class="time">19:15</div>
+            <div>
+              <b>Cena a Volterra</b><br/>
+              Idee romantiche: <a href="https://maps.google.com/?q=Enoteca+Del+Duca+Volterra" target="_blank" rel="noopener">Enoteca Del Duca</a>, <a href="https://maps.google.com/?q=La+Vecchia+Lira+Volterra" target="_blank" rel="noopener">La Vecchia Lira</a>. Prenotate.
+            </div>
+          </div>
+          <div class="slot">
+            <div class="time">21:45</div>
+            <div>
+              <b>Pernotto</b><br/>
+              <ul>
+                <li><b>Se dormite a Volterra (centro)</b>: Albergo Etruria — centralissimo con terrazza; Hotel San Lino — dentro le mura con parcheggio privato; Hotel La Locanda — storico e vicino al Teatro Romano.</li>
+                <li><b>Se preferite il Chianti (Castellina)</b>: Hotel Colle Etrusco Salivolpi — casali a pochi minuti a piedi dal centro; Albergo Il Colombaio — rustico vicino al paese; Querceto di Castellina — agriturismo panoramico tra i vigneti.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>Consigli pratici</h3>
+        <ul class="tips-list">
+          <li><strong>Biglietti Torre di Pisa</strong>: posti limitati e <em>slot</em> orari; prenotate online in anticipo.</li>
+          <li><strong>ZTL & parcheggi</strong>: Pisa e Volterra hanno varchi elettronici; usate i parcheggi esterni indicati e muovetevi a piedi.</li>
+          <li><strong>Abbigliamento</strong>: scarpe con buona suola per selciati/gradini; in collina è spesso umido/ventoso a fine novembre.</li>
+          <li><strong>Pagamenti</strong>: portate monete per eventuali parcometri; non ovunque accettano carte.</li>
+          <li><strong>Meteo</strong>: prevedete strati + impermeabile; tenete un ombrello pieghevole.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="domenica" class="grid">
+      <div class="card">
+        <h2>Domenica mattina — Chianti (short & scenic) → rientro Genova</h2>
+        <div class="timeline">
+          <div class="slot">
+            <div class="time">08:30</div>
+            <div>
+              <b>Partenza</b> da Volterra (oppure dal vostro alloggio in Chianti) verso la <b>SR222 “Chiantigiana”</b>.
+            </div>
+          </div>
+          <div class="slot">
+            <div class="time">09:20</div>
+            <div>
+              <b>Castellina in Chianti</b><br/>
+              Caffè in piazza e passeggiata sotto <b>Via delle Volte</b> (camminamento coperto, romantico e perfetto anche se piove).
+            </div>
+          </div>
+          <div class="slot">
+            <div class="time">10:30</div>
+            <div>
+              <b>Rientro</b> verso Genova. Arrivo stimato ~12:30 (senza soste).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>Piano B pioggia (rapido)</h3>
+        <ul class="tips-list">
+          <li><strong>Pisa</strong>: Duomo, Battistero, Camposanto e <em>Museo delle Sinopie</em> sono tutti vicini e al coperto.</li>
+          <li><strong>Volterra</strong>: puntate su <em>Museo Etrusco Guarnacci</em> e <em>Palazzo dei Priori</em>; a Castellina, <em>Via delle Volte</em> è coperta.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="card">
+      <h2>Tempi di guida (indicativi)</h2>
+      <table class="table">
+        <thead>
+          <tr><th>Tratta</th><th>Distanza</th><th>Tempo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Genova → Pisa (A12)</td><td>~160 km</td><td>~1 h 50 min</td></tr>
+          <tr><td>Pisa → Volterra</td><td>~65 km</td><td>~1 h</td></tr>
+          <tr><td>Volterra → Castellina in Chianti</td><td>~45 km</td><td>~50 min</td></tr>
+          <tr><td>Castellina → Genova</td><td>~190 km</td><td>~2 h</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted); margin-top:8px">Nota: tempi e orari sono indicativi e possono variare con traffico/meteo. Verificate aggiornamenti dell’ultima ora.</p>
+    </section>
+  </div>
+</body>
+</html>
